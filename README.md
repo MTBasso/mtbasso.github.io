@@ -1,30 +1,32 @@
-# React + TypeScript + Vite
+# mtbasso.github.io
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio: <https://mtbasso.github.io/>. A small static site in English and Brazilian
+Portuguese, with a case study for the two projects whose decisions are worth reading.
 
-Currently, two official plugins are available:
+React 19, TypeScript (strict), Vite. No router library and no CSS framework: pages are hash
+routes (`#/case/winexp`), which keeps it working on GitHub Pages without a 404 fallback.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```sh
+npm install
+npm run dev        # http://localhost:5173
+npm test           # language detection, routes, EN/PT content parity
+npm run typecheck
+npm run build      # static site in dist/
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+Pushing to `master` runs the tests and the build, then deploys with GitHub Actions
+(`.github/workflows/deploy.yml`).
+
+## How it is organised
+
+- `src/content.ts` holds all the copy for both languages. Nothing is hard-coded in the
+  components, and a test fails if the two languages drift apart (a project or case study in one
+  and not the other).
+- The language comes from `navigator.languages` (any `pt-*` gives Portuguese, everything else
+  gives English). The EN / PT switch in the header overrides it and is remembered.
+- Each project's accent colour is sampled from its own screenshots, set per project in
+  `content.ts` and applied through CSS variables.
+- Fonts (Bricolage Grotesque, Geist, Geist Mono) are self-hosted through `@fontsource`, so the
+  page makes no third-party requests.
+- Screenshots live in `public/img/` as WebP, with their real dimensions in `content.ts` so the
+  layout does not shift while they load.
